@@ -10,7 +10,7 @@ import SceneHeading from "@/components/motion/SceneHeading";
 import Reveal from "@/components/motion/Reveal";
 import RevealGroup from "@/components/motion/RevealGroup";
 import Parallax from "@/components/motion/Parallax";
-import OrbitalCarousel from "@/components/motion/OrbitalCarousel";
+import ProductCard from "@/components/ProductCard";
 
 export const dynamic = "force-dynamic";
 
@@ -38,8 +38,8 @@ export default function HomePage() {
 
   return (
     <main id="icerik">
-      {/* HERO — sahneli, pin'li (epic-design) */}
-      <HeroScene />
+      {/* HERO — sahneli, pin'li (epic-design); sağda orbital karusel */}
+      <HeroScene products={carouselProducts.length > 0 ? carouselProducts : featuredFallback.slice(0, 9)} />
 
       {/* GÜVEN ŞERİDİ */}
       <section aria-label="Neden biz" className="border-b border-line bg-surface/40">
@@ -111,11 +111,15 @@ export default function HomePage() {
               </Link>
             </Reveal>
           </div>
-          {carouselProducts.length > 0 && (
-            <div className="mt-8">
-              <OrbitalCarousel products={carouselProducts} />
-            </div>
-          )}
+          <RevealGroup
+            className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:gap-6"
+            effect="wipe"
+            stagger={0.08}
+          >
+            {featuredFallback.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </RevealGroup>
         </section>
       )}
 

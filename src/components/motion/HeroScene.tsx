@@ -3,28 +3,22 @@
 import { useEffect, useRef } from "react";
 import SceneHeading from "./SceneHeading";
 import WhatsAppCta from "../WhatsAppCta";
+import OrbitalCarousel from "./OrbitalCarousel";
+import type { Product } from "@/lib/types";
 import { createDesktopMotionContext, createMotionContext, gsap } from "@/lib/motion/gsap";
-
-const TAGS = [
-  { label: "Ekran Değişimi", pos: "left-0 top-2 sm:-left-4", delay: "0s", sx: -130, sy: -70 },
-  { label: "Deji Batarya", pos: "right-0 top-6 sm:-right-2", delay: "0.8s", sx: 130, sy: -60 },
-  { label: "1 Yıl Garantili", pos: "left-2 bottom-8 sm:-left-6", delay: "1.6s", sx: -130, sy: 80 },
-  { label: "Aynı Gün Servis", pos: "right-2 bottom-4 sm:-right-6", delay: "2.4s", sx: 130, sy: 70 },
-];
 
 /**
  * Ana sayfa hero sahnesi (epic-design):
- * depth-0 zemin parıltısı · depth-1 atmosfer · depth-2 yüzen etiketler
- * depth-3 elmas hero · depth-4 metin/UI
+ * depth-0 zemin parıltısı · depth-1 atmosfer · depth-3 3D orbital karusel · depth-4 metin/UI
  * Giriş: converge + elastic drop · Masaüstü: pin + scrub çıkış/serpilme
+ * NOT: Eski kompozisyon (ortada logo-mark + etrafında yüzen hizmet etiketleri)
+ * kaldırıldı — yerine orbital ürün karuseli konuldu.
  */
-export default function HeroScene() {
+export default function HeroScene({ products }: { products: Product[] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const visualRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
-  const ikonRef = useRef<HTMLImageElement>(null);
-  const tagsRef = useRef<HTMLDivElement>(null);
 
   // Giriş animasyonları (mobil dahil, izin varsa)
   useEffect(() => {
@@ -37,21 +31,16 @@ export default function HeroScene() {
           .from("[data-hero-sub]", { y: 30, autoAlpha: 0, duration: 0.8 }, 0.3)
           .from("[data-hero-cta] > *", { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.08 }, 0.45)
           .from(
-            ikonRef.current,
-            { scale: 0.5, y: -90, autoAlpha: 0, duration: 1.15, ease: "elastic.out(1, 0.55)" },
+            visualRef.current,
+            { scale: 0.6, y: -70, autoAlpha: 0, duration: 1.1, ease: "elastic.out(1, 0.6)" },
             0.25,
-          )
-          .from(
-            "[data-hero-tag]",
-            { scale: 0, autoAlpha: 0, duration: 0.6, ease: "back.out(2)", stagger: 0.1 },
-            0.75,
           );
       }, section);
       return () => ctx.revert();
     });
   }, []);
 
-  // Masaüstü: pin + scrub — metin çıkış, elmas büyüme, etiketler serpilme
+  // Masaüstü: pin + scrub — metin çıkış, karusel hafif büyüme, parıltı serpilme
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -69,16 +58,8 @@ export default function HeroScene() {
         });
 
         tl.to(textRef.current, { y: -70, autoAlpha: 0, ease: "none" }, 0)
-          .to(ikonRef.current, { scale: 1.3, rotation: 6, ease: "none" }, 0)
+          .to(visualRef.current, { scale: 1.06, y: -30, ease: "none" }, 0)
           .to(glowRef.current, { scale: 1.3, y: -60, ease: "none" }, 0);
-
-        TAGS.forEach((t, i) => {
-          tl.to(
-            `[data-hero-tag="${i}"]`,
-            { x: t.sx, y: t.sy, autoAlpha: 0.1, ease: "none" },
-            0,
-          );
-        });
       }, section);
       return () => ctx.revert();
     });
@@ -149,47 +130,17 @@ export default function HeroScene() {
           </div>
         </div>
 
-        {/* depth-3 — dekoratif elmas + depth-2 yüzen etiketler */}
-        <div
-          ref={visualRef}
-          data-depth="3"
-          className="relative mx-auto w-full max-w-sm lg:max-w-md"
-          aria-hidden="true"
-        >
+        {/* depth-3 — 3D orbital ürün karuseli (eski logo + etiket kompozisyonunun yerinde) */}
+        <div ref={visualRef} data-depth="3" className="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-xl">
           <div
             className="glow absolute inset-0 -m-10 rounded-full"
+            aria-hidden="true"
             style={{
               background:
                 "radial-gradient(circle, rgba(218,58,64,0.22) 0%, rgba(218,58,64,0) 68%)",
             }}
           />
-          <div className="relative flex aspect-square items-center justify-center">
-            <img
-              ref={ikonRef}
-              src="/logo-mark.png"
-              alt=""
-              width={260}
-              height={260}
-              className="h-40 w-40 drop-shadow-[0_0_50px_rgba(218,58,64,0.45)] sm:h-56 sm:w-56 lg:h-64 lg:w-64"
-            />
-            <div ref={tagsRef} className="contents">
-              {TAGS.map((t, i) => (
-                <span
-                  key={t.label}
-                  data-hero-tag={i}
-                  data-depth="2"
-                  className={`absolute ${t.pos} rounded-full border border-line bg-surface/90 shadow-card backdrop-blur`}
-                >
-                  <span
-                    className="block animate-float px-3 py-1.5 text-[11px] font-semibold text-ink sm:text-xs"
-                    style={{ animationDelay: t.delay }}
-                  >
-                    {t.label}
-                  </span>
-                </span>
-              ))}
-            </div>
-          </div>
+          <OrbitalCarousel products={products} />
         </div>
       </div>
     </section>
