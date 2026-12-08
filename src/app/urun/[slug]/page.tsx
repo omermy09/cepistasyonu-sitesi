@@ -8,6 +8,9 @@ import ConditionBadge from "@/components/ConditionBadge";
 import Gallery from "@/components/Gallery";
 import ProductCard from "@/components/ProductCard";
 import WhatsAppCta from "@/components/WhatsAppCta";
+import SceneHeading from "@/components/motion/SceneHeading";
+import Reveal from "@/components/motion/Reveal";
+import RevealGroup from "@/components/motion/RevealGroup";
 
 export const dynamic = "force-dynamic";
 
@@ -53,36 +56,49 @@ export default async function ProductPage({ params }: Props) {
       </nav>
 
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-        {/* Sol: galeri */}
-        <div>
-          <Gallery images={product.images} name={product.name} />
+        {/* Sol: galeri — masaüstünde sabit (Apple tipi) */}
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <Reveal effect="scale" duration={0.9}>
+            <Gallery images={product.images} name={product.name} />
+          </Reveal>
         </div>
 
-        {/* Sağ: bilgi */}
+        {/* Sağ: bilgi akışı */}
         <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <ConditionBadge condition={product.condition} />
-            <span className="text-xs font-medium text-muted">
-              {CATEGORY_LABELS[product.category]}
-            </span>
-          </div>
+          <Reveal delay={0.05}>
+            <div className="flex flex-wrap items-center gap-3">
+              <ConditionBadge condition={product.condition} />
+              <span className="text-xs font-medium text-muted">
+                {CATEGORY_LABELS[product.category]}
+              </span>
+            </div>
+          </Reveal>
 
-          <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.02em] sm:text-4xl">
-            {product.name}
-          </h1>
+          <SceneHeading
+            as="h1"
+            text={product.name}
+            effect="rise"
+            className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.02em] sm:text-4xl"
+          />
 
-          <p className="mt-4 text-3xl font-extrabold tracking-[-0.02em] text-brand sm:text-4xl">
-            {formatPrice(product.price)}
-          </p>
+          <Reveal delay={0.15}>
+            <p className="mt-4 text-3xl font-extrabold tracking-[-0.02em] text-brand sm:text-4xl">
+              {formatPrice(product.price)}
+            </p>
+          </Reveal>
 
-          <p className="mt-5 text-base leading-relaxed text-muted">{product.description}</p>
+          <Reveal delay={0.2}>
+            <p className="mt-5 text-base leading-relaxed text-muted">{product.description}</p>
+          </Reveal>
 
           {product.specs && product.specs.length > 0 && (
             <div className="mt-6">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-muted">
-                Teknik özellikler
-              </h2>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              <Reveal>
+                <h2 className="text-sm font-bold uppercase tracking-wider text-muted">
+                  Teknik özellikler
+                </h2>
+              </Reveal>
+              <RevealGroup className="mt-3 grid gap-2 sm:grid-cols-2" effect="up" stagger={0.07}>
                 {product.specs.map((s) => (
                   <li
                     key={s}
@@ -94,15 +110,17 @@ export default async function ProductPage({ params }: Props) {
                     {s}
                   </li>
                 ))}
-              </ul>
+              </RevealGroup>
             </div>
           )}
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <WhatsAppCta message={waMessage} label="WhatsApp'tan Sor" />
-          </div>
+          <Reveal delay={0.1} className="mt-8">
+            <div className="flex flex-wrap gap-3">
+              <WhatsAppCta message={waMessage} label="WhatsApp'tan Sor" />
+            </div>
+          </Reveal>
 
-          <div className="card mt-6 p-5">
+          <Reveal delay={0.15} className="card mt-6 p-5">
             <p className="flex items-center gap-2 text-sm font-semibold text-ink">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 text-success" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" />
@@ -122,21 +140,25 @@ export default async function ProductPage({ params }: Props) {
             >
               İletişim &amp; yol tarifi →
             </Link>
-          </div>
+          </Reveal>
         </div>
       </div>
 
       {/* Benzer ürünler */}
       {similar.length > 0 && (
         <section className="mt-16 border-t border-line pt-12" aria-labelledby="benzer">
-          <h2 id="benzer" className="text-2xl font-extrabold tracking-[-0.02em]">
-            Benzer ürünler
-          </h2>
-          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6">
+          <SceneHeading
+            id="benzer"
+            as="h2"
+            text="Benzer ürünler"
+            effect="mask"
+            className="text-2xl font-extrabold tracking-[-0.02em]"
+          />
+          <RevealGroup className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6" effect="up" stagger={0.09}>
             {similar.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
-          </div>
+          </RevealGroup>
         </section>
       )}
     </main>

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Category, Condition, Product } from "@/lib/types";
 import { CATEGORY_LABELS, CONDITIONS, formatPrice } from "@/lib/types";
 import Logo from "./Logo";
+import Reveal from "./motion/Reveal";
 
 type Mode = "login" | "loading" | "panel";
 
@@ -269,7 +270,8 @@ export default function AdminPanel() {
         <div className="mb-6 flex justify-center">
           <Logo />
         </div>
-        <form onSubmit={handleLogin} className="card p-6 sm:p-7">
+        <Reveal effect="up" duration={0.7}>
+          <form onSubmit={handleLogin} className="card p-6 sm:p-7">
           <h1 className="text-xl font-extrabold tracking-[-0.02em]">Yönetici girişi</h1>
           <p className="mt-1.5 text-sm text-muted">Ürün eklemek için şifrenizi girin.</p>
 
@@ -294,7 +296,8 @@ export default function AdminPanel() {
           <button type="submit" disabled={loggingIn} className="btn-brand mt-5 w-full">
             {loggingIn ? "Giriş yapılıyor…" : "Giriş Yap"}
           </button>
-        </form>
+          </form>
+        </Reveal>
       </div>
     );
   }
