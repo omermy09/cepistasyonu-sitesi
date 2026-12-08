@@ -166,7 +166,7 @@ export default function HeroScene() {
           <div className="relative flex aspect-square items-center justify-center">
             <img
               ref={ikonRef}
-              src="/ikon.svg"
+              src="/logo-mark.png"
               alt=""
               width={260}
               height={260}

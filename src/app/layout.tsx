@@ -23,6 +23,7 @@ export const metadata: Metadata = {
       "Sıfır ve ikinci el telefonlar, yenilenmiş cihazlar, aksesuar ve garantili teknik servis. Aydın / Efeler, Sevgi Yolu.",
     locale: "tr_TR",
     type: "website",
+    images: [{ url: "/logo-full.png", width: 1063, height: 919, alt: "Cep İstasyonu logosu" }],
   },
 };
 
@@ -53,7 +54,7 @@ const jsonLd = {
     reviewCount: BUSINESS.reviewCount,
     bestRating: "5",
   },
-  image: "/logo.svg",
+  image: "/logo-full.png",
   url: "https://cepistasyonu.example.com",
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday"], opens: "09:00", closes: "21:00" },

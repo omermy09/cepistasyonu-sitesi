@@ -42,8 +42,9 @@ npm run dev                  # veya: npm run build && npm start
   saklanır ve `/api/files/<dosya>` üzerinden servis edilir (bu klasör git'e girmez).
 - API uçları (`/api/products`, `/api/admin/*`) httpOnly çerezli oturumla korunur;
   oturum `ADMIN_PASSWORD` üzerinden HMAC ile türetilir, şifre hiçbir yere yazılmaz.
-- Logolar tek bileşenden gelir: `src/components/Logo.tsx` (`public/logo.svg`,
-  `public/ikon.svg`). Gerçek logo teslim edildiğinde yalnızca bu dosyalar değişir.
+- Logolar tek bileşenden gelir: `src/components/Logo.tsx` (`public/logo-mark.png`
+  amblem + HTML metni; `public/logo-full.png` tam kilit — OG/JSON-LD). Logo
+  değişikliği yalnızca bu dosyalar ve `Logo` bileşeninden yapılır.
 
 ## Notlar
 
