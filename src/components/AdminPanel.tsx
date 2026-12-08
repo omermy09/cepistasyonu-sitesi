@@ -8,6 +8,30 @@ import Reveal from "./motion/Reveal";
 
 type Mode = "login" | "loading" | "panel";
 
+const TOKEN_KEY = "ci_token";
+
+/** Oturum token'ı (httpOnly çerez önizleme iframe'inde engellenirse yedek yol). */
+function readToken(): string | null {
+  try {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function authHeaders(): Record<string, string> {
+  const t = readToken();
+  return t ? { Authorization: `Bearer ${t}` } : {};
+}
+
+function clearToken() {
+  try {
+    localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    /* yoksay */
+  }
+}
+
 const EMPTY_FORM = {
   name: "",
   category: "telefon" as Category,
@@ -42,7 +66,12 @@ export default function AdminPanel() {
 
   const loadProducts = useCallback(async () => {
     try {
-      const res = await fetch("/api/products", { cache: "no-store" });
+      const res = await fetch("/api/products", { headers: authHeaders(), cache: "no-store" });
+      if (res.status === 401) {
+        clearToken();
+        setMode("login");
+        return;
+      }
       const data = await res.json();
       setProducts(data.products ?? []);
     } catch {
@@ -54,12 +83,13 @@ export default function AdminPanel() {
   useEffect(() => {
     (async () => {
       try {
-        const res = await fetch("/api/admin/session", { cache: "no-store" });
+        const res = await fetch("/api/admin/session", { headers: authHeaders(), cache: "no-store" });
         const data = await res.json();
         if (data.authed) {
           setMode("panel");
           loadProducts();
         } else {
+          clearToken();
           setMode("login");
         }
       } catch {
@@ -83,6 +113,13 @@ export default function AdminPanel() {
         setLoginError(data.error ?? "Giriş başarısız.");
         return;
       }
+      if (data.token) {
+        try {
+          localStorage.setItem(TOKEN_KEY, data.token);
+        } catch {
+          /* yoksay */
+        }
+      }
       setPassword("");
       setMode("panel");
       loadProducts();
@@ -95,6 +132,7 @@ export default function AdminPanel() {
 
   async function handleLogout() {
     await fetch("/api/admin/logout", { method: "POST" });
+    clearToken();
     setMode("login");
     setProducts([]);
   }
@@ -162,6 +200,8 @@ export default function AdminPanel() {
       files.forEach((f) => fd.append("files", f));
       const xhr = new XMLHttpRequest();
       xhr.open("POST", "/api/admin/upload");
+      const token = readToken();
+      if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
       xhr.upload.onprogress = (e) => {
         if (e.lengthComputable) setUploadPct(Math.round((e.loaded / e.total) * 100));
       };
@@ -170,7 +210,11 @@ export default function AdminPanel() {
         try {
           const data = JSON.parse(xhr.responseText);
           if (xhr.status >= 200 && xhr.status < 300) resolve(data.urls);
-          else reject(new Error(data.error ?? "Yükleme hatası"));
+          else if (xhr.status === 401) {
+            clearToken();
+            setMode("login");
+            reject(new Error("Oturum süresi doldu, tekrar giriş yapın."));
+          } else reject(new Error(data.error ?? "Yükleme hatası"));
         } catch {
           reject(new Error("Yükleme hatası"));
         }
@@ -217,12 +261,13 @@ export default function AdminPanel() {
 
       const res = await fetch(editingId ? `/api/products/${editingId}` : "/api/products", {
         method: editingId ? "PUT" : "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) {
         if (res.status === 401) {
+          clearToken();
           setMode("login");
           return;
         }
@@ -243,8 +288,9 @@ export default function AdminPanel() {
   async function handleDelete(p: Product) {
     if (!confirm(`"${p.name}" silinsin mi? Bu işlem geri alınamaz.`)) return;
     try {
-      const res = await fetch(`/api/products/${p.id}`, { method: "DELETE" });
+      const res = await fetch(`/api/products/${p.id}`, { method: "DELETE", headers: authHeaders() });
       if (res.status === 401) {
+        clearToken();
         setMode("login");
         return;
       }

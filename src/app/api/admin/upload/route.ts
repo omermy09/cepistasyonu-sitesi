@@ -18,7 +18,7 @@ const EXT: Record<string, string> = {
 };
 
 export async function POST(req: Request) {
-  if (!(await isAdmin())) {
+  if (!(await isAdmin(req))) {
     return NextResponse.json({ error: "Yetkisiz." }, { status: 401 });
   }
 

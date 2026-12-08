@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getProducts } from "@/lib/products";
 import { BUSINESS } from "@/lib/business";
-import ProductCard from "@/components/ProductCard";
 import WhatsAppCta from "@/components/WhatsAppCta";
 import { DirectionsButton, HoursTable, MapEmbed } from "@/components/MapEmbed";
 import CategoryCards from "@/components/CategoryCards";
@@ -11,14 +10,14 @@ import SceneHeading from "@/components/motion/SceneHeading";
 import Reveal from "@/components/motion/Reveal";
 import RevealGroup from "@/components/motion/RevealGroup";
 import Parallax from "@/components/motion/Parallax";
+import OrbitalCarousel from "@/components/motion/OrbitalCarousel";
 
 export const dynamic = "force-dynamic";
 
 const TRUST = [
-  { title: "Garantili işçilik", note: "Değişen parçada 1 yıl garanti" },
   { title: "Aynı gün servis", note: "Çoğu onarım aynı gün biter" },
   { title: "4,9/5 Google puanı", note: "593 yorumdan oluşan puan" },
-  { title: "9+ yıl deneyim", note: "Sevgi Yolu'nda köklü mağaza" },
+  { title: "15 yıllık deneyim", note: "Sevgi Yolu'nda köklü mağaza" },
 ];
 
 const SERVICES = [
@@ -35,6 +34,7 @@ export default function HomePage() {
   const featured = products.filter((p) => p.featured).slice(0, 6);
   const featuredFallback = featured.length >= 4 ? featured : products.slice(0, 6);
   const storyProducts = featuredFallback.slice(0, 3);
+  const carouselProducts = products.filter((p) => p.featured).slice(0, 9);
 
   return (
     <main id="icerik">
@@ -111,11 +111,11 @@ export default function HomePage() {
               </Link>
             </Reveal>
           </div>
-          <RevealGroup className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6" effect="up" stagger={0.09}>
-            {featuredFallback.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </RevealGroup>
+          {carouselProducts.length > 0 && (
+            <div className="mt-8">
+              <OrbitalCarousel products={carouselProducts} />
+            </div>
+          )}
         </section>
       )}
 

@@ -130,6 +130,12 @@ body {
   .curtain {
     @apply overflow-hidden;
   }
+
+  /* 3D orbital karusel sarmalayıcısı (yükseklik JS ile --orb-h ile verilir) */
+  .orb-wrap {
+    height: var(--orb-h, 460px);
+    overflow: hidden;
+  }
 }
 
 /* Yumuşak koyu scrollbar */
