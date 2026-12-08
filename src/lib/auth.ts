@@ -50,5 +50,8 @@ export const sessionCookieOptions = {
   sameSite: "lax" as const,
   path: "/",
   maxAge: 60 * 60 * 24 * 7,
-  secure: process.env.NODE_ENV === "production",
+  // Önizleme iframe'i üçüncü taraf bağlamda olabilir: CHIPS (partitioned) +
+  // Secure birlikte zorunlu; Chrome'da çerezin kabulünü sağlar.
+  secure: true,
+  partitioned: true,
 };

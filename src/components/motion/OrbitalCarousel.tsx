@@ -47,13 +47,14 @@ export default function OrbitalCarousel({ products }: Props) {
     const wrap = wrapRef.current;
     if (!wrap || n === 0) return;
     const vw = wrap.clientWidth;
-    // yarıçap ≈ 1.374 * kart (9 kartta bitişik çember) → sığdırma formülü
-    const cardW = Math.max(104, Math.min(248, (vw / 2 - 14) / 1.46));
+    // Kart kenarı ≈ sarmalayıcı genişliği / 2.45 (9 halkada perspektif dahil
+    // kenarlardaki kartlar neredeyse duvara dayanır — taşma overflow ile kesilir)
+    const cardW = Math.max(120, Math.min(264, (vw - 6) / 2.45));
     const radius = (cardW / 2) / Math.tan(Math.PI / n);
     radiusRef.current = radius;
     wrap.style.setProperty("--orb-w", `${cardW}px`);
     wrap.style.setProperty("--orb-r", `${radius}px`);
-    wrap.style.setProperty("--orb-h", `${cardW + 56}px`);
+    wrap.style.setProperty("--orb-h", `${cardW + 36}px`);
     if (ringRef.current) {
       // Halkayı geriye taşı: ön kart z=0 yakınında kalsın (abartılı büyüme olmasın)
       ringRef.current.style.transform = `translateZ(${-radius * 0.6}px)`;
@@ -216,16 +217,16 @@ export default function OrbitalCarousel({ products }: Props) {
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.05]"
               />
 
-              {/* Alt katman: gradient + cam bilgi alanı */}
+              {/* Alt katman: gradient + cam bilgi alanı (kompakt — fotoğraf baskın) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black/90 via-black/40 to-transparent"
               />
-              <div className="absolute inset-x-2 bottom-2 rounded-xl border border-white/10 bg-black/45 px-3 py-2 backdrop-blur-md transition-transform duration-300 group-hover:-translate-y-0.5">
-                <p className="truncate text-[13px] font-semibold leading-tight text-ink">
+              <div className="absolute inset-x-1.5 bottom-1.5 rounded-lg border border-white/10 bg-black/50 px-2.5 py-1 backdrop-blur-md transition-transform duration-300 group-hover:-translate-y-0.5">
+                <p className="truncate text-[11px] font-semibold leading-tight text-ink sm:text-xs">
                   {p.name}
                 </p>
-                <p className="mt-0.5 text-sm font-extrabold tracking-[-0.01em] text-brand-hover">
+                <p className="mt-0.5 text-xs font-extrabold leading-tight tracking-[-0.01em] text-brand-hover sm:text-sm">
                   {formatPrice(p.price)}
                 </p>
               </div>

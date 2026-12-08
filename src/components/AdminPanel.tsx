@@ -64,12 +64,19 @@ export default function AdminPanel() {
   const formRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  /** Oturum düşerse: temizle + nedeni görünür yap + girişe dön. */
+  function kickToLogin(reason: string | null) {
+    clearToken();
+    setProducts([]);
+    setLoginError(reason);
+    setMode("login");
+  }
+
   const loadProducts = useCallback(async () => {
     try {
       const res = await fetch("/api/products", { headers: authHeaders(), cache: "no-store" });
       if (res.status === 401) {
-        clearToken();
-        setMode("login");
+        kickToLogin("Oturum süresi doldu — lütfen tekrar giriş yapın.");
         return;
       }
       const data = await res.json();
@@ -77,11 +84,13 @@ export default function AdminPanel() {
     } catch {
       /* yoksay */
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Oturum kontrolü
   useEffect(() => {
     (async () => {
+      const hadToken = Boolean(readToken());
       try {
         const res = await fetch("/api/admin/session", { headers: authHeaders(), cache: "no-store" });
         const data = await res.json();
@@ -89,13 +98,15 @@ export default function AdminPanel() {
           setMode("panel");
           loadProducts();
         } else {
-          clearToken();
-          setMode("login");
+          kickToLogin(
+            hadToken ? "Oturum doğrulaması başarısız oldu — lütfen tekrar giriş yapın." : null,
+          );
         }
       } catch {
         setMode("login");
       }
     })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loadProducts]);
 
   async function handleLogin(e: React.FormEvent) {
@@ -120,6 +131,17 @@ export default function AdminPanel() {
           /* yoksay */
         }
       }
+      // Girişten hemen sonra oturumu doğrula: sorun varsa panel yerine
+      // görünür bir hata mesajı göster (sessiz 401 döngüsü olmasın).
+      const chk = await fetch("/api/admin/session", { headers: authHeaders(), cache: "no-store" });
+      const cd = await chk.json();
+      if (!cd.authed) {
+        setLoginError(
+          "Giriş kaydedildi ama oturum doğrulanamadı. Tarayıcı oturum çerezini/verisini engelliyor olabilir; bir kez daha giriş yapmayı deneyin.",
+        );
+        clearToken();
+        return;
+      }
       setPassword("");
       setMode("panel");
       loadProducts();
@@ -133,6 +155,7 @@ export default function AdminPanel() {
   async function handleLogout() {
     await fetch("/api/admin/logout", { method: "POST" });
     clearToken();
+    setLoginError(null);
     setMode("login");
     setProducts([]);
   }
@@ -211,8 +234,7 @@ export default function AdminPanel() {
           const data = JSON.parse(xhr.responseText);
           if (xhr.status >= 200 && xhr.status < 300) resolve(data.urls);
           else if (xhr.status === 401) {
-            clearToken();
-            setMode("login");
+            kickToLogin("Oturum süresi doldu — lütfen tekrar giriş yapın.");
             reject(new Error("Oturum süresi doldu, tekrar giriş yapın."));
           } else reject(new Error(data.error ?? "Yükleme hatası"));
         } catch {
@@ -267,8 +289,7 @@ export default function AdminPanel() {
       const data = await res.json();
       if (!res.ok) {
         if (res.status === 401) {
-          clearToken();
-          setMode("login");
+          kickToLogin("Oturum süresi doldu — lütfen tekrar giriş yapın.");
           return;
         }
         throw new Error(data.error ?? "Kaydetme hatası");
@@ -290,8 +311,7 @@ export default function AdminPanel() {
     try {
       const res = await fetch(`/api/products/${p.id}`, { method: "DELETE", headers: authHeaders() });
       if (res.status === 401) {
-        clearToken();
-        setMode("login");
+        kickToLogin("Oturum süresi doldu — lütfen tekrar giriş yapın.");
         return;
       }
       if (!res.ok) throw new Error();
