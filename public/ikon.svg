@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Cep İstasyonu ikonu">
+  <defs>
+    <linearGradient id="ciGemIcon" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E46166"/>
+      <stop offset="1" stop-color="#DA3A40"/>
+    </linearGradient>
+  </defs>
+  <path d="M22 8h20l9 16L32 56 13 24 22 8Z" fill="url(#ciGemIcon)"/>
+  <path d="M13 24h38M22 8l4 16 6 32 6-32 4-16" stroke="#0B0C0E" stroke-opacity=".5" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

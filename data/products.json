@@ -1,0 +1,213 @@
+[
+  {
+    "id": "seed-iphone-15",
+    "slug": "iphone-15-128-gb",
+    "name": "iPhone 15 128 GB",
+    "category": "telefon",
+    "condition": "Sıfır",
+    "price": 47999,
+    "description": "Faturalı ve garantili sıfır iPhone 15. Kutusunda, simgesiz; takas ve senet seçenekleri mağazada. Tüm aksesuarları ile birlikte teslim edilir.",
+    "specs": [
+      "128 GB depolama",
+      "6.1 inç OLED ekran",
+      "48 MP ana kamera",
+      "USB-C bağlantı",
+      "Türkçe garanti"
+    ],
+    "images": [
+      "/images/products/iphone-15.jpg"
+    ],
+    "featured": true,
+    "createdAt": "2026-11-18T10:00:00.000Z"
+  },
+  {
+    "id": "seed-galaxy-s23",
+    "slug": "samsung-galaxy-s23-256-gb",
+    "name": "Samsung Galaxy S23 256 GB",
+    "category": "telefon",
+    "condition": "İkinci El",
+    "price": 24999,
+    "description": "Tek kullanıcılı, tertemiz Galaxy S23. Ekran ve arka kapakta çizik yok, batarya sağlığı yüksek. Kontrolü yapılmış, test edilmiş cihaz.",
+    "specs": [
+      "256 GB depolama",
+      "6.1 inç AMOLED 120 Hz",
+      "50 MP ana kamera",
+      "Batarya sağlığı %92+",
+      "Garantisi devam ediyor"
+    ],
+    "images": [
+      "/images/products/galaxy-s23.jpg"
+    ],
+    "featured": true,
+    "createdAt": "2026-11-20T10:00:00.000Z"
+  },
+  {
+    "id": "seed-iphone-13",
+    "slug": "iphone-13-128-gb-yenilenmis",
+    "name": "iPhone 13 128 GB (Yenilenmiş)",
+    "category": "telefon",
+    "condition": "Yenilenmiş",
+    "price": 21999,
+    "description": "Profesyonel yenileme sürecinden geçmiş iPhone 13: yeni batarya, kapsamlı test ve 1 yıl garantili. Görünüm olarak kusursuz, performansı ilk günkü gibi.",
+    "specs": [
+      "128 GB depolama",
+      "Yeni batarya takıldı",
+      "6.1 inç OLED",
+      "Tüm fonksiyonlar test edildi",
+      "1 yıl garantili"
+    ],
+    "images": [
+      "/images/products/iphone-13.jpg"
+    ],
+    "featured": true,
+    "createdAt": "2026-11-22T10:00:00.000Z"
+  },
+  {
+    "id": "seed-redmi-note-13",
+    "slug": "xiaomi-redmi-note-13-pro-256-gb",
+    "name": "Xiaomi Redmi Note 13 Pro 256 GB",
+    "category": "telefon",
+    "condition": "Sıfır",
+    "price": 14999,
+    "description": "Fiyat/performans şampiyonu sıfır Redmi Note 13 Pro. Geniş ekran, güçlü kamera ve gün boyu yeten 5000 mAh batarya.",
+    "specs": [
+      "256 GB depolama",
+      "6.67 inç AMOLED 120 Hz",
+      "200 MP kamera",
+      "5000 mAh batarya",
+      "Türkçe garanti"
+    ],
+    "images": [
+      "/images/products/redmi-note-13.jpg"
+    ],
+    "featured": true,
+    "createdAt": "2026-11-25T10:00:00.000Z"
+  },
+  {
+    "id": "seed-macbook-air",
+    "slug": "macbook-air-m2-13-yenilenmis",
+    "name": "MacBook Air M2 13\" (Yenilenmiş)",
+    "category": "bilgisayar",
+    "condition": "Yenilenmiş",
+    "price": 32999,
+    "description": "Yenileme sürecinden geçmiş MacBook Air M2: pili yenilenmiş, klavyesi ve ekranı kusursuz, tam performans testinden geçmiş.",
+    "specs": [
+      "Apple M2 çip",
+      "8 GB RAM · 256 GB SSD",
+      "13.6 inç Liquid Retina",
+      "Pili yenilendi",
+      "1 yıl garantili"
+    ],
+    "images": [
+      "/images/products/macbook-air-m2.jpg",
+      "/images/products/macbook-air-m2-yan.jpg"
+    ],
+    "featured": true,
+    "createdAt": "2026-11-27T10:00:00.000Z"
+  },
+  {
+    "id": "seed-hp-elitebook",
+    "slug": "hp-elitebook-840-g8-i7",
+    "name": "HP EliteBook 840 G8 i7",
+    "category": "bilgisayar",
+    "condition": "İkinci El",
+    "price": 18999,
+    "description": "Kurumsal bakımdan geçmiş, iş için mükemmel EliteBook. SSD'si yeni takıldı, gövdesi temiz, ofis ve öğrenci kullanımı için ideal.",
+    "specs": [
+      "Intel Core i7-1165G7",
+      "16 GB RAM · 512 GB SSD",
+      "14 inç FHD ekran",
+      "Yeni SSD takıldı",
+      "Windows 11 Pro"
+    ],
+    "images": [
+      "/images/products/hp-elitebook.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-28T10:00:00.000Z"
+  },
+  {
+    "id": "seed-lenovo-ideapad",
+    "slug": "lenovo-ideapad-slim-3-ryzen-5",
+    "name": "Lenovo IdeaPad Slim 3 Ryzen 5",
+    "category": "bilgisayar",
+    "condition": "Sıfır",
+    "price": 22499,
+    "description": "Sıfır, faturalı IdeaPad Slim 3. Öğrenci ve ofis kullanımı için dengeli donanım; kutusundan çıkar, garanti başlar.",
+    "specs": [
+      "AMD Ryzen 5 7530U",
+      "16 GB RAM · 512 GB SSD",
+      "15.6 inç FHD ekran",
+      "Faturalı, sıfır ürün",
+      "Türkçe garanti"
+    ],
+    "images": [
+      "/images/products/lenovo-ideapad.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "seed-apple-watch-se",
+    "slug": "apple-watch-se-2-nesil-40mm",
+    "name": "Apple Watch SE 2. Nesil 40 mm",
+    "category": "saat",
+    "condition": "Sıfır",
+    "price": 10999,
+    "description": "Sıfır Apple Watch SE (2. nesil). Sağlıklı yaşam takibi, çağrı ve bildirimler; sport bandı ile birlikte.",
+    "specs": [
+      "40 mm kasa",
+      "S8 çip",
+      "Yükseklik algılama",
+      "Suya dayanıklı 50 m",
+      "Sport band dahil"
+    ],
+    "images": [
+      "/images/products/apple-watch-se.jpg",
+      "/images/products/apple-watch-se-detay.jpg"
+    ],
+    "featured": true,
+    "createdAt": "2026-12-02T10:00:00.000Z"
+  },
+  {
+    "id": "seed-galaxy-watch-6",
+    "slug": "samsung-galaxy-watch-6-44mm",
+    "name": "Samsung Galaxy Watch 6 44 mm",
+    "category": "saat",
+    "condition": "İkinci El",
+    "price": 5499,
+    "description": "Temiz kullanılmış Galaxy Watch 6. Ekranı çiziksiz, bataryası güçlü; Android telefonlarla kusursuz uyum.",
+    "specs": [
+      "44 mm kasa",
+      "Exynos W930",
+      "Bio-active sensör",
+      "Deriyi kayış",
+      "Test edilmiş cihaz"
+    ],
+    "images": [
+      "/images/products/galaxy-watch-6.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-03T10:00:00.000Z"
+  },
+  {
+    "id": "seed-klasik-saat",
+    "slug": "celik-kasa-erkek-saati",
+    "name": "Çelik Kasa Klasik Erkek Saati",
+    "category": "saat",
+    "condition": "Sıfır",
+    "price": 3250,
+    "description": "Sade ve şık duruşlu, çelik bilezikli klasik erkek saati. Hediye kutusunda, sıfır olarak satışta.",
+    "specs": [
+      "Çelik kasa ve bilezik",
+      "Suya dayanıklı",
+      "Quartz mekanizma",
+      "Hediye kutulu"
+    ],
+    "images": [
+      "/images/products/klasik-saat.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-04T10:00:00.000Z"
+  }
+]
