@@ -1,7 +1,7 @@
 import type { Category, Condition } from "./types";
 import { CONDITIONS } from "./types";
 
-const CATEGORIES: Category[] = ["telefon", "bilgisayar", "saat"];
+const CATEGORIES: Category[] = ["telefon", "bilgisayar", "saat", "aksesuar"];
 
 export function validateProductInput(body: any): string | null {
   if (!body || typeof body !== "object") return "Geçersiz veri.";

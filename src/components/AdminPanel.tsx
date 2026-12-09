@@ -4,8 +4,33 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Category, Condition, Product } from "@/lib/types";
 import { CATEGORY_LABELS, CONDITIONS, formatPrice } from "@/lib/types";
 import Logo from "./Logo";
+import Reveal from "./motion/Reveal";
 
 type Mode = "login" | "loading" | "panel";
+
+const TOKEN_KEY = "ci_token";
+
+/** Oturum token'ı (httpOnly çerez önizleme iframe'inde engellenirse yedek yol). */
+function readToken(): string | null {
+  try {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function authHeaders(): Record<string, string> {
+  const t = readToken();
+  return t ? { Authorization: `Bearer ${t}` } : {};
+}
+
+function clearToken() {
+  try {
+    localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    /* yoksay */
+  }
+}
 
 const EMPTY_FORM = {
   name: "",
@@ -39,32 +64,49 @@ export default function AdminPanel() {
   const formRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  /** Oturum düşerse: temizle + nedeni görünür yap + girişe dön. */
+  function kickToLogin(reason: string | null) {
+    clearToken();
+    setProducts([]);
+    setLoginError(reason);
+    setMode("login");
+  }
+
   const loadProducts = useCallback(async () => {
     try {
-      const res = await fetch("/api/products", { cache: "no-store" });
+      const res = await fetch("/api/products", { headers: authHeaders(), cache: "no-store" });
+      if (res.status === 401) {
+        kickToLogin("Oturum süresi doldu — lütfen tekrar giriş yapın.");
+        return;
+      }
       const data = await res.json();
       setProducts(data.products ?? []);
     } catch {
       /* yoksay */
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Oturum kontrolü
   useEffect(() => {
     (async () => {
+      const hadToken = Boolean(readToken());
       try {
-        const res = await fetch("/api/admin/session", { cache: "no-store" });
+        const res = await fetch("/api/admin/session", { headers: authHeaders(), cache: "no-store" });
         const data = await res.json();
         if (data.authed) {
           setMode("panel");
           loadProducts();
         } else {
-          setMode("login");
+          kickToLogin(
+            hadToken ? "Oturum doğrulaması başarısız oldu — lütfen tekrar giriş yapın." : null,
+          );
         }
       } catch {
         setMode("login");
       }
     })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loadProducts]);
 
   async function handleLogin(e: React.FormEvent) {
@@ -82,6 +124,24 @@ export default function AdminPanel() {
         setLoginError(data.error ?? "Giriş başarısız.");
         return;
       }
+      if (data.token) {
+        try {
+          localStorage.setItem(TOKEN_KEY, data.token);
+        } catch {
+          /* yoksay */
+        }
+      }
+      // Girişten hemen sonra oturumu doğrula: sorun varsa panel yerine
+      // görünür bir hata mesajı göster (sessiz 401 döngüsü olmasın).
+      const chk = await fetch("/api/admin/session", { headers: authHeaders(), cache: "no-store" });
+      const cd = await chk.json();
+      if (!cd.authed) {
+        setLoginError(
+          "Giriş kaydedildi ama oturum doğrulanamadı. Tarayıcı oturum çerezini/verisini engelliyor olabilir; bir kez daha giriş yapmayı deneyin.",
+        );
+        clearToken();
+        return;
+      }
       setPassword("");
       setMode("panel");
       loadProducts();
@@ -94,6 +154,8 @@ export default function AdminPanel() {
 
   async function handleLogout() {
     await fetch("/api/admin/logout", { method: "POST" });
+    clearToken();
+    setLoginError(null);
     setMode("login");
     setProducts([]);
   }
@@ -161,6 +223,8 @@ export default function AdminPanel() {
       files.forEach((f) => fd.append("files", f));
       const xhr = new XMLHttpRequest();
       xhr.open("POST", "/api/admin/upload");
+      const token = readToken();
+      if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
       xhr.upload.onprogress = (e) => {
         if (e.lengthComputable) setUploadPct(Math.round((e.loaded / e.total) * 100));
       };
@@ -169,7 +233,10 @@ export default function AdminPanel() {
         try {
           const data = JSON.parse(xhr.responseText);
           if (xhr.status >= 200 && xhr.status < 300) resolve(data.urls);
-          else reject(new Error(data.error ?? "Yükleme hatası"));
+          else if (xhr.status === 401) {
+            kickToLogin("Oturum süresi doldu — lütfen tekrar giriş yapın.");
+            reject(new Error("Oturum süresi doldu, tekrar giriş yapın."));
+          } else reject(new Error(data.error ?? "Yükleme hatası"));
         } catch {
           reject(new Error("Yükleme hatası"));
         }
@@ -216,13 +283,13 @@ export default function AdminPanel() {
 
       const res = await fetch(editingId ? `/api/products/${editingId}` : "/api/products", {
         method: editingId ? "PUT" : "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) {
         if (res.status === 401) {
-          setMode("login");
+          kickToLogin("Oturum süresi doldu — lütfen tekrar giriş yapın.");
           return;
         }
         throw new Error(data.error ?? "Kaydetme hatası");
@@ -242,9 +309,9 @@ export default function AdminPanel() {
   async function handleDelete(p: Product) {
     if (!confirm(`"${p.name}" silinsin mi? Bu işlem geri alınamaz.`)) return;
     try {
-      const res = await fetch(`/api/products/${p.id}`, { method: "DELETE" });
+      const res = await fetch(`/api/products/${p.id}`, { method: "DELETE", headers: authHeaders() });
       if (res.status === 401) {
-        setMode("login");
+        kickToLogin("Oturum süresi doldu — lütfen tekrar giriş yapın.");
         return;
       }
       if (!res.ok) throw new Error();
@@ -269,7 +336,8 @@ export default function AdminPanel() {
         <div className="mb-6 flex justify-center">
           <Logo />
         </div>
-        <form onSubmit={handleLogin} className="card p-6 sm:p-7">
+        <Reveal effect="up" duration={0.7}>
+          <form onSubmit={handleLogin} className="card p-6 sm:p-7">
           <h1 className="text-xl font-extrabold tracking-[-0.02em]">Yönetici girişi</h1>
           <p className="mt-1.5 text-sm text-muted">Ürün eklemek için şifrenizi girin.</p>
 
@@ -294,7 +362,8 @@ export default function AdminPanel() {
           <button type="submit" disabled={loggingIn} className="btn-brand mt-5 w-full">
             {loggingIn ? "Giriş yapılıyor…" : "Giriş Yap"}
           </button>
-        </form>
+          </form>
+        </Reveal>
       </div>
     );
   }

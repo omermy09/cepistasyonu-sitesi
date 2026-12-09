@@ -23,6 +23,7 @@ export const metadata: Metadata = {
       "Sıfır ve ikinci el telefonlar, yenilenmiş cihazlar, aksesuar ve garantili teknik servis. Aydın / Efeler, Sevgi Yolu.",
     locale: "tr_TR",
     type: "website",
+    images: [{ url: "/logo-full.png", width: 1063, height: 919, alt: "Cep İstasyonu logosu" }],
   },
 };
 
@@ -53,7 +54,7 @@ const jsonLd = {
     reviewCount: BUSINESS.reviewCount,
     bestRating: "5",
   },
-  image: "/logo.svg",
+  image: "/logo-full.png",
   url: "https://cepistasyonu.example.com",
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday"], opens: "09:00", closes: "21:00" },
@@ -68,13 +69,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="tr">
       <body className="flex min-h-screen flex-col">
+        {/* Hareket motoru: gsap + ScrollTrigger (npm bundle, CDN değil) */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+/* Animasyon altyapisi: gsap + ScrollTrigger (Next.js icinde npm bundle) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <a
           href="#icerik"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-brand focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+          className="skip-link sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-brand focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
         >
           İçeriğe atla
         </a>

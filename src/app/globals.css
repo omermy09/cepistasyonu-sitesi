@@ -74,6 +74,68 @@ body {
   .glow {
     background: radial-gradient(circle, rgba(218, 58, 64, 0.18) 0%, rgba(218, 58, 64, 0) 65%);
   }
+
+  /* ---- epic-design: sahne / derinlik katmanları ---- */
+  .scene {
+    @apply relative;
+  }
+
+  .layer {
+    @apply pointer-events-none absolute inset-0;
+    will-change: transform;
+  }
+
+  .depth-0 {
+    z-index: 0;
+    filter: blur(8px);
+  }
+
+  .depth-1 {
+    z-index: 1;
+    filter: blur(4px);
+    mix-blend-mode: screen;
+  }
+
+  .depth-2 {
+    z-index: 2;
+  }
+
+  .depth-3 {
+    z-index: 3;
+    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.45));
+  }
+
+  .depth-4 {
+    z-index: 4;
+    pointer-events: auto;
+  }
+
+  .depth-5 {
+    z-index: 5;
+  }
+
+  .word {
+    @apply inline-block;
+  }
+
+  /* Word lighting: sadece JS aktifse sönük başlar (reduced-motion'da tam parlak) */
+  .lit-ready .word {
+    color: rgba(245, 245, 247, 0.16);
+  }
+
+  .lit-ready .word.lit {
+    color: inherit;
+  }
+
+  .curtain {
+    @apply overflow-hidden;
+  }
+
+  /* 3D orbital karusel sarmalayıcısı (yükseklik JS ile --orb-h ile verilir) */
+  .orb-wrap {
+    height: var(--orb-h, 460px);
+    overflow: hidden;
+  }
 }
 
 /* Yumuşak koyu scrollbar */

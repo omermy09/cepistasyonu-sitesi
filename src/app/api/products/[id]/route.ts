@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 type Params = { params: Promise<{ id: string }> };
 
 export async function PUT(req: Request, { params }: Params) {
-  if (!(await isAdmin())) {
+  if (!(await isAdmin(req))) {
     return NextResponse.json({ error: "Yetkisiz." }, { status: 401 });
   }
 
@@ -41,8 +41,8 @@ export async function PUT(req: Request, { params }: Params) {
   return NextResponse.json({ product });
 }
 
-export async function DELETE(_req: Request, { params }: Params) {
-  if (!(await isAdmin())) {
+export async function DELETE(req: Request, { params }: Params) {
+  if (!(await isAdmin(req))) {
     return NextResponse.json({ error: "Yetkisiz." }, { status: 401 });
   }
 

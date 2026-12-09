@@ -35,11 +35,23 @@ const CARDS = [
       </svg>
     ),
   },
+  {
+    href: "/aksesuarlar",
+    key: "aksesuar" as const,
+    desc: "Powerbank, şarj aleti, AirPods, FreeBuds ve kulaklık seçenekleri.",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-8 w-8" aria-hidden="true">
+        <path strokeLinecap="round" d="M4 13v-1a8 8 0 0 1 16 0v1" />
+        <rect x="2.5" y="13" width="4.5" height="7" rx="2" />
+        <rect x="17" y="13" width="4.5" height="7" rx="2" />
+      </svg>
+    ),
+  },
 ];
 
 export default function CategoryCards() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
       {CARDS.map((c) => (
         <Link
           key={c.href}

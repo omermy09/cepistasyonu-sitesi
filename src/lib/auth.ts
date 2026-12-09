@@ -22,11 +22,23 @@ export function passwordMatches(provided: string): boolean {
   return timingSafeEqual(a, b);
 }
 
-export async function isAdmin(): Promise<boolean> {
+export async function isAdmin(req?: Request): Promise<boolean> {
+  const expected = expectedToken();
+  if (!expected) return false;
+
+  // 1) Authorization başlığı (önizleme iframe'inde çerez engellenebilir — yedek yol)
+  const auth = req?.headers.get("authorization");
+  if (auth?.startsWith("Bearer ")) {
+    const token = auth.slice(7);
+    const a = Buffer.from(token, "utf8");
+    const b = Buffer.from(expected, "utf8");
+    if (a.length === b.length && timingSafeEqual(a, b)) return true;
+  }
+
+  // 2) httpOnly oturum çerezi (ana yol)
   const store = await cookies();
   const value = store.get(SESSION_COOKIE)?.value;
-  const expected = expectedToken();
-  if (!value || !expected) return false;
+  if (!value) return false;
   const a = Buffer.from(value, "utf8");
   const b = Buffer.from(expected, "utf8");
   if (a.length !== b.length) return false;
@@ -38,5 +50,8 @@ export const sessionCookieOptions = {
   sameSite: "lax" as const,
   path: "/",
   maxAge: 60 * 60 * 24 * 7,
-  secure: process.env.NODE_ENV === "production",
+  // Önizleme iframe'i üçüncü taraf bağlamda olabilir: CHIPS (partitioned) +
+  // Secure birlikte zorunlu; Chrome'da çerezin kabulünü sağlar.
+  secure: true,
+  partitioned: true,
 };

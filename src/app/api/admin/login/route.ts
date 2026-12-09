@@ -23,7 +23,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Şifre yanlış" }, { status: 401 });
   }
 
-  const res = NextResponse.json({ ok: true });
-  res.cookies.set(SESSION_COOKIE, tokenForPassword(password), sessionCookieOptions);
+  const token = tokenForPassword(password);
+  const res = NextResponse.json({ ok: true, token });
+  res.cookies.set(SESSION_COOKIE, token, sessionCookieOptions);
   return res;
 }

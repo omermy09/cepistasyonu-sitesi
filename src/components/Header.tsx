@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/telefonlar", label: "Telefonlar" },
   { href: "/bilgisayarlar", label: "Bilgisayarlar" },
   { href: "/saatler", label: "Saatler" },
+  { href: "/aksesuarlar", label: "Aksesuarlar" },
   { href: "/aksesuar-tamir", label: "Aksesuar & Tamir" },
   { href: "/iletisim", label: "İletişim" },
 ];
