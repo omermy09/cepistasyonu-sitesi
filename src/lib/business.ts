@@ -11,6 +11,7 @@ export const BUSINESS = {
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/cepistasyonu" },
     { label: "YouTube", href: "https://www.youtube.com/@cepistasyonu" },
+    { label: "Sahibinden", href: "https://www.sahibinden.com/arama?storeId=843019" },
   ],
   hours: [
     { day: "Pazartesi", time: "09:00 – 21:00", closed: false },
