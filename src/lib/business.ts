@@ -9,10 +9,8 @@ export const BUSINESS = {
   ratingValue: "4.9",
   reviewCount: "593",
   socials: [
-    { label: "Instagram", href: "https://instagram.com/cepistasyonu" },
-    { label: "Instagram (Teknik)", href: "https://instagram.com/cepistasyonuteknik" },
-    { label: "YouTube", href: "https://youtube.com/@cepistasyonu" },
-    { label: "Sahibinden", href: "https://cepistasyonu1.sahibinden.com" },
+    { label: "Instagram", href: "https://www.instagram.com/cepistasyonu" },
+    { label: "YouTube", href: "https://www.youtube.com/@cepistasyonu" },
   ],
   hours: [
     { day: "Pazartesi", time: "09:00 – 21:00", closed: false },
