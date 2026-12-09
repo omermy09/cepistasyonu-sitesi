@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BUSINESS } from "@/lib/business";
 import { DirectionsButton, HoursTable, MapEmbed } from "@/components/MapEmbed";
 import WhatsAppCta, { WhatsAppNote } from "@/components/WhatsAppCta";
+import { whatsappNumber } from "@/lib/whatsapp";
 import SceneHeading from "@/components/motion/SceneHeading";
 import Reveal from "@/components/motion/Reveal";
 import RevealGroup from "@/components/motion/RevealGroup";
@@ -57,7 +58,25 @@ export default function IletisimPage() {
         {/* Telefon & WhatsApp */}
         <div className="card p-6">
           <h2 className="text-base font-bold text-ink">Telefon &amp; WhatsApp</h2>
-          <p className="mt-3 text-sm text-muted">Telefon numarası yakında eklenecek.</p>
+          {(() => {
+            const wa = whatsappNumber();
+            if (wa.length < 10) {
+              return (
+                <p className="mt-3 text-sm text-muted">Telefon numarası yakında eklenecek.</p>
+              );
+            }
+            //90XXXXXXXXXX → 05XX XXX XX XX
+            const local = wa.startsWith("90") && wa.length >= 12 ? `0${wa.slice(2)}` : wa;
+            const formatted = local.replace(/^(\d{4})(\d{3})(\d{2})(\d{2})$/, "$1 $2 $3 $4");
+            return (
+              <a
+                href={`tel:+${wa}`}
+                className="mt-3 block text-lg font-bold tracking-[-0.01em] text-ink transition-colors hover:text-brand"
+              >
+                {formatted}
+              </a>
+            );
+          })()}
           <div className="mt-4">
             <WhatsAppCta className="w-full" label="WhatsApp'tan Yaz" />
             <WhatsAppNote className="mt-3" />

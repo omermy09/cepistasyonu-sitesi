@@ -5,12 +5,13 @@ import "@fontsource/inter/700.css";
 import "@fontsource/inter/800.css";
 import "./globals.css";
 import { BUSINESS, MAP_EMBED } from "@/lib/business";
+import { whatsappNumber } from "@/lib/whatsapp";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsAppBar from "@/components/FloatingWhatsAppBar";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cepistasyonu.example.com"),
+  metadataBase: new URL("https://cepistasyonu.com.tr"),
   title: {
     default: "Cep İstasyonu — Telefon, Aksesuar & Teknik Servis | Aydın / Efeler",
     template: "%s | Cep İstasyonu",
@@ -55,7 +56,9 @@ const jsonLd = {
     bestRating: "5",
   },
   image: "/logo-full.png",
-  url: "https://cepistasyonu.example.com",
+  url: "https://cepistasyonu.com.tr",
+  // Numara yalnızca ortam değişkeni tanımlıysa eklenir (uydurma numara yok)
+  ...(whatsappNumber() ? { telephone: `+${whatsappNumber()}` } : {}),
   openingHoursSpecification: [
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday"], opens: "09:00", closes: "21:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Wednesday", opens: "09:00", closes: "20:30" },
