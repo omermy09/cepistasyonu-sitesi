@@ -43,9 +43,14 @@ export default function HomePage() {
 
       {/* GÜVEN ŞERİDİ */}
       <section aria-label="Neden biz" className="border-b border-line bg-surface/40">
-        <RevealGroup className="container-x grid grid-cols-2 gap-6 py-10 lg:grid-cols-4" stagger={0.1}>
-          {TRUST.map((t) => (
-            <div key={t.title} className="flex items-start gap-3">
+        <RevealGroup className="container-x grid grid-cols-2 gap-6 py-10 lg:grid-cols-3" stagger={0.1}>
+          {TRUST.map((t, i) => (
+            <div
+              key={t.title}
+              className={`flex items-start gap-3 ${
+                i === 2 ? "col-span-2 justify-center lg:col-span-1" : ""
+              }`}
+            >
               <span
                 className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success/15 text-success"
                 aria-hidden="true"
