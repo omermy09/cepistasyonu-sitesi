@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { BUSINESS } from "@/lib/business";
 import { DirectionsButton, HoursTable, MapEmbed } from "@/components/MapEmbed";
 import WhatsAppCta, { WhatsAppNote } from "@/components/WhatsAppCta";
+import { whatsappNumber } from "@/lib/whatsapp";
+import SceneHeading from "@/components/motion/SceneHeading";
+import Reveal from "@/components/motion/Reveal";
+import RevealGroup from "@/components/motion/RevealGroup";
 
 export const metadata: Metadata = {
   title: "İletişim",
@@ -12,15 +16,22 @@ export const metadata: Metadata = {
 export default function IletisimPage() {
   return (
     <main id="icerik" className="container-x py-12 sm:py-16">
-      <p className="text-sm font-semibold uppercase tracking-wider text-brand">İletişim</p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">
-        Bize ulaşın
-      </h1>
-      <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
-        Mağazamıza uğrayın, WhatsApp&apos;tan yazın veya sosyal hesaplarımızdan takip edin.
-      </p>
+      <Reveal>
+        <p className="text-sm font-semibold uppercase tracking-wider text-brand">İletişim</p>
+      </Reveal>
+      <SceneHeading
+        as="h1"
+        text="Bize ulaşın"
+        effect="mask"
+        className="mt-2 text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl"
+      />
+      <Reveal delay={0.1}>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
+          Mağazamıza uğrayın, WhatsApp&apos;tan yazın veya sosyal hesaplarımızdan takip edin.
+        </p>
+      </Reveal>
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-3">
+      <RevealGroup className="mt-10 grid gap-6 lg:grid-cols-3" effect="up" stagger={0.1}>
         {/* Adres kartı */}
         <div className="card p-6">
           <h2 className="text-base font-bold text-ink">Adres</h2>
@@ -47,7 +58,25 @@ export default function IletisimPage() {
         {/* Telefon & WhatsApp */}
         <div className="card p-6">
           <h2 className="text-base font-bold text-ink">Telefon &amp; WhatsApp</h2>
-          <p className="mt-3 text-sm text-muted">Telefon numarası yakında eklenecek.</p>
+          {(() => {
+            const wa = whatsappNumber();
+            if (wa.length < 10) {
+              return (
+                <p className="mt-3 text-sm text-muted">Telefon numarası yakında eklenecek.</p>
+              );
+            }
+            //90XXXXXXXXXX → 05XX XXX XX XX
+            const local = wa.startsWith("90") && wa.length >= 12 ? `0${wa.slice(2)}` : wa;
+            const formatted = local.replace(/^(\d{4})(\d{3})(\d{2})(\d{2})$/, "$1 $2 $3 $4");
+            return (
+              <a
+                href={`tel:+${wa}`}
+                className="mt-3 block text-lg font-bold tracking-[-0.01em] text-ink transition-colors hover:text-brand"
+              >
+                {formatted}
+              </a>
+            );
+          })()}
           <div className="mt-4">
             <WhatsAppCta className="w-full" label="WhatsApp'tan Yaz" />
             <WhatsAppNote className="mt-3" />
@@ -69,16 +98,20 @@ export default function IletisimPage() {
             ))}
           </ul>
         </div>
-      </div>
+      </RevealGroup>
 
       {/* Harita */}
       <section className="mt-8" aria-labelledby="harita">
-        <h2 id="harita" className="text-xl font-bold tracking-[-0.02em]">
-          Harita
-        </h2>
-        <div className="card mt-4 h-[340px] overflow-hidden p-2 sm:h-[440px]">
+        <SceneHeading
+          id="harita"
+          as="h2"
+          text="Harita"
+          effect="mask"
+          className="text-xl font-bold tracking-[-0.02em]"
+        />
+        <Reveal className="card mt-4 h-[340px] overflow-hidden p-2 sm:h-[440px]" effect="wipe">
           <MapEmbed />
-        </div>
+        </Reveal>
         <div className="mt-4">
           <DirectionsButton />
         </div>

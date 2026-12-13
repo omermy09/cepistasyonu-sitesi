@@ -1,4 +1,4 @@
-export type Category = "telefon" | "bilgisayar" | "saat";
+export type Category = "telefon" | "bilgisayar" | "saat" | "aksesuar";
 export type Condition = "Sıfır" | "İkinci El" | "Yenilenmiş";
 
 export interface Product {
@@ -19,12 +19,14 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   telefon: "Telefonlar",
   bilgisayar: "Bilgisayarlar",
   saat: "Saatler",
+  aksesuar: "Aksesuarlar",
 };
 
 export const CATEGORY_SLUGS: Record<Category, string> = {
   telefon: "/telefonlar",
   bilgisayar: "/bilgisayarlar",
   saat: "/saatler",
+  aksesuar: "/aksesuarlar",
 };
 
 export const CONDITIONS: Condition[] = ["Sıfır", "İkinci El", "Yenilenmiş"];

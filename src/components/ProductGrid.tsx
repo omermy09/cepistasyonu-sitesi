@@ -1,30 +1,56 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Condition, Product } from "@/lib/types";
 import { CONDITIONS } from "@/lib/types";
 import ProductCard from "./ProductCard";
 import WhatsAppCta from "./WhatsAppCta";
+import { createMotionContext, gsap } from "@/lib/motion/gsap";
 
 type Filter = "Tümü" | Condition;
 
 const FILTERS: Filter[] = ["Tümü", ...CONDITIONS];
 
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 export default function ProductGrid({ products }: { products: Product[] }) {
   const [filter, setFilter] = useState<Filter>("Tümü");
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const filtered = useMemo(
     () => (filter === "Tümü" ? products : products.filter((p) => p.condition === filter)),
     [products, filter],
   );
 
+  // Kartlar: filtre değişiminde/kurulumda kademeli giriş (epic-design stagger grid)
+  useIsoLayoutEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    return createMotionContext(() => {
+      const cards = Array.from(el.querySelectorAll<HTMLElement>("[data-card]"));
+      if (cards.length === 0) return;
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          cards,
+          { y: 36, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.6,
+            ease: "power3.out",
+            stagger: 0.06,
+            overwrite: "auto",
+          },
+        );
+      }, el);
+      return () => ctx.revert();
+    });
+  }, [filter, products]);
+
   return (
     <div>
-      <div
-        role="group"
-        aria-label="Duruma göre filtrele"
-        className="flex flex-wrap gap-2"
-      >
+      <div role="group" aria-label="Duruma göre filtrele" className="flex flex-wrap gap-2">
         {FILTERS.map((f) => {
           const active = filter === f;
           const count =
@@ -49,9 +75,14 @@ export default function ProductGrid({ products }: { products: Product[] }) {
       </div>
 
       {filtered.length > 0 ? (
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:gap-6">
+        <div
+          ref={gridRef}
+          className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:gap-6"
+        >
           {filtered.map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <div key={p.id} data-card>
+              <ProductCard product={p} />
+            </div>
           ))}
         </div>
       ) : (

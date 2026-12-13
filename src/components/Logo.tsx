@@ -23,7 +23,7 @@ export default function Logo({ size = "md", showName = true, className = "" }: P
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/logo.svg"
+        src="/logo-mark.png"
         alt="Cep İstasyonu logosu"
         className={`${s.img} shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5`}
         width={36}

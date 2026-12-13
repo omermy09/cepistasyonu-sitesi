@@ -5,10 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "npx --yes serve out"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",
+    "gsap": "^3.15.1",
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
