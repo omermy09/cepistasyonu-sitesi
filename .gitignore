@@ -13,9 +13,11 @@
 .env.local
 .env*.local
 
-# runtime uploads (yüklenen fotoğraflar)
-/data/uploads/*
-!/data/uploads/.gitkeep
+# wrangler pages dev sırları (yerel fonksiyon testi — asla commit edilmez)
+.dev.vars
+
+# wrangler yerel durumu (tmp derleme + KV simülasyonu)
+/.wrangler
 
 # misc
 .DS_Store
@@ -26,3 +28,6 @@ next-env.d.ts
 
 # yüklenecek skill dosyaları (site kodu değil)
 skills/
+
+# Oracle Cloud deploy anahtarı (asla commit edilmez)
+deploy/oracle_deploy_key*

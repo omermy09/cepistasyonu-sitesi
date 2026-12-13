@@ -12,9 +12,12 @@ import SceneHeading from "@/components/motion/SceneHeading";
 import Reveal from "@/components/motion/Reveal";
 import RevealGroup from "@/components/motion/RevealGroup";
 
-export const dynamic = "force-dynamic";
-
 type Props = { params: Promise<{ slug: string }> };
+
+/** Statik export için: build anında data/products.json'dan tüm slug'lar üretilir. */
+export function generateStaticParams() {
+  return getProducts().map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

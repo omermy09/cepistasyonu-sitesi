@@ -295,7 +295,11 @@ export default function AdminPanel() {
         throw new Error(data.error ?? "Kaydetme hatası");
       }
 
-      setInfo(editingId ? "Ürün güncellendi." : "Ürün yayınlandı.");
+      setInfo(
+        editingId
+          ? "Ürün güncellendi — site 1-2 dakika içinde güncellenecek."
+          : "Ürün yayınlandı — site 1-2 dakika içinde güncellenecek.",
+      );
       resetForm();
       setFormOpen(false);
       loadProducts();
@@ -316,6 +320,7 @@ export default function AdminPanel() {
       }
       if (!res.ok) throw new Error();
       loadProducts();
+      setInfo("Ürün silindi — site 1-2 dakika içinde güncellenecek.");
     } catch {
       alert("Silinemedi, tekrar deneyin.");
     }

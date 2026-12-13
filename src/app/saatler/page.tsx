@@ -4,8 +4,6 @@ import ProductGrid from "@/components/ProductGrid";
 import SceneHeading from "@/components/motion/SceneHeading";
 import Reveal from "@/components/motion/Reveal";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Saatler",
   description: "Akıllı saatler ve klasik saat seçenekleri.",

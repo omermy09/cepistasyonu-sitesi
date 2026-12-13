@@ -12,8 +12,6 @@ import RevealGroup from "@/components/motion/RevealGroup";
 import Parallax from "@/components/motion/Parallax";
 import ProductCard from "@/components/ProductCard";
 
-export const dynamic = "force-dynamic";
-
 const TRUST = [
   { title: "Aynı gün servis", note: "Çoğu onarım aynı gün biter" },
   { title: "4,9/5 Google puanı", note: "593 yorumdan oluşan puan" },

@@ -4,8 +4,6 @@ import ProductGrid from "@/components/ProductGrid";
 import SceneHeading from "@/components/motion/SceneHeading";
 import Reveal from "@/components/motion/Reveal";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Bilgisayarlar",
   description: "Dizüstü ve masaüstü bilgisayarlar, yenilenmiş cihazlar.",
