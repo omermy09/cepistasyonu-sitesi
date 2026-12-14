@@ -20,11 +20,22 @@ const RIBBONS: Record<Condition, { className: string; label: string; icon?: bool
   },
 };
 
-export default function ConditionRibbon({ condition }: { condition: Condition }) {
+export default function ConditionRibbon({
+  condition,
+  position = "absolute",
+}: {
+  condition: Condition;
+  /** "absolute": görselin sol üst köşesine sıfır oturur. "inline": metin akışında normal şerit. */
+  position?: "absolute" | "inline";
+}) {
   const ribbon = RIBBONS[condition];
+  const posClass =
+    position === "absolute"
+      ? "pointer-events-none absolute left-0 top-0 z-10"
+      : "relative self-start";
   return (
     <span
-      className={`pointer-events-none absolute left-0 top-0 z-10 inline-flex items-center gap-1.5 whitespace-nowrap py-1.5 pl-2.5 pr-5 text-[11px] font-bold uppercase tracking-[0.04em] ${ribbon.className}`}
+      className={`${posClass} inline-flex items-center gap-1.5 whitespace-nowrap py-1.5 pl-2.5 pr-5 text-[11px] font-bold uppercase tracking-[0.04em] ${ribbon.className}`}
       style={{
         clipPath: "polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%)",
       }}

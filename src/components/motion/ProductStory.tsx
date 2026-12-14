@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/types";
-import ConditionBadge from "../ConditionBadge";
 import ConditionRibbon from "../ConditionRibbon";
 import { createMotionContext, gsap } from "@/lib/motion/gsap";
 
@@ -139,7 +138,7 @@ export default function ProductStory({ products }: Props) {
                   className="absolute inset-0 flex flex-col justify-center"
                   style={{ visibility: i === 0 ? "visible" : "hidden" }}
                 >
-                  <ConditionBadge condition={p.condition} />
+                  <ConditionRibbon condition={p.condition} position="inline" />
                   <h3 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.02em] xl:text-4xl">
                     {p.name}
                   </h3>
