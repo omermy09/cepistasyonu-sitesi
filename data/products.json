@@ -1,5 +1,20 @@
 [
   {
+    "id": "6daa57c1-7202-4c6b-95b7-b3c43c78e5ca",
+    "slug": "test-silinecek",
+    "name": "TEST-SILINECEK",
+    "category": "telefon",
+    "condition": "Sıfır",
+    "price": 1,
+    "description": "",
+    "specs": [],
+    "images": [
+      "/api/files/c7703bd8-d914-45fc-9e8d-0e5532909797.png"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-14T13:27:14.320Z"
+  },
+  {
     "id": "seed-iphone-15",
     "slug": "iphone-15-128-gb",
     "name": "iPhone 15 128 GB",
