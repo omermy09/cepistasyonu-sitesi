@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/types";
-import ConditionBadge from "./ConditionBadge";
+import ConditionRibbon from "./ConditionRibbon";
 
 export default function ProductCard({ product }: { product: Product }) {
   const cover = product.images[0];
@@ -33,9 +33,7 @@ export default function ProductCard({ product }: { product: Product }) {
             </svg>
           </div>
         )}
-        <div className="absolute left-3 top-3">
-          <ConditionBadge condition={product.condition} />
-        </div>
+        <ConditionRibbon condition={product.condition} />
       </div>
 
       <div className="flex flex-1 flex-col p-4">

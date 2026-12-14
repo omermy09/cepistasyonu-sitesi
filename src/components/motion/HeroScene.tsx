@@ -132,14 +132,7 @@ export default function HeroScene({ products }: { products: Product[] }) {
 
         {/* depth-3 — 3D orbital ürün karuseli (eski logo + etiket kompozisyonunun yerinde) */}
         <div ref={visualRef} data-depth="3" className="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-xl">
-          <div
-            className="glow absolute inset-0 -m-10 rounded-full"
-            aria-hidden="true"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(218,58,64,0.22) 0%, rgba(218,58,64,0) 68%)",
-            }}
-          />
+          <div className="orb-glow" aria-hidden="true" />
           <OrbitalCarousel products={products} />
         </div>
       </div>

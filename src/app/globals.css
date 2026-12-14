@@ -75,6 +75,25 @@ body {
     background: radial-gradient(circle, rgba(218, 58, 64, 0.18) 0%, rgba(218, 58, 64, 0) 65%);
   }
 
+  /* Karusel arkası yumuşak ambient ışık — keskin kutu kenarı bırakmaz */
+  .orb-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 160%;
+    height: 160%;
+    transform: translate(-50%, -50%);
+    border-radius: 9999px;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at center,
+      rgba(229, 43, 48, 0.18) 0%,
+      rgba(229, 43, 48, 0.06) 45%,
+      transparent 75%
+    );
+    filter: blur(80px);
+  }
+
   /* ---- epic-design: sahne / derinlik katmanları ---- */
   .scene {
     @apply relative;

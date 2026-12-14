@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/types";
 import ConditionBadge from "../ConditionBadge";
+import ConditionRibbon from "../ConditionRibbon";
 import { createMotionContext, gsap } from "@/lib/motion/gsap";
 
 type Props = { products: Product[] };
@@ -200,9 +201,7 @@ export default function ProductStory({ products }: Props) {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                 />
-                <div className="absolute left-3 top-3">
-                  <ConditionBadge condition={p.condition} />
-                </div>
+                <ConditionRibbon condition={p.condition} />
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-base font-bold leading-snug tracking-[-0.01em]">
