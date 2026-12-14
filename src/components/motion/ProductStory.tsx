@@ -53,6 +53,20 @@ export default function ProductStory({ products }: Props) {
         gsap.set(imgs.slice(1), { autoAlpha: 0, scale: 0.94 });
         gsap.set(texts.slice(1), { autoAlpha: 0, y: 40 });
 
+        const dots = gsap.utils.toArray<HTMLElement>("[data-story-dot]");
+        const setActiveDot = (index: number) => {
+          dots.forEach((dot, i) => {
+            dot.classList.toggle("bg-brand", i === index);
+            dot.classList.toggle("bg-white/15", i !== index);
+          });
+        };
+        const syncDot = (progress: number) => {
+          setActiveDot(
+            Math.min(n - 1, Math.max(0, Math.round(progress * (n - 1)))),
+          );
+        };
+        syncDot(0);
+
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: section,
@@ -61,6 +75,8 @@ export default function ProductStory({ products }: Props) {
             pin: true,
             scrub: 1,
             anticipatePin: 1,
+            onUpdate: (self) => syncDot(self.progress),
+            onRefresh: (self) => syncDot(self.progress),
           },
         });
 
@@ -149,7 +165,10 @@ export default function ProductStory({ products }: Props) {
             {products.map((_, i) => (
               <span
                 key={i}
-                className="h-1.5 w-8 rounded-full bg-white/15 first:bg-brand [&:nth-child(1)]:bg-brand"
+                data-story-dot
+                className={`h-1.5 w-8 rounded-full transition-colors duration-300 ${
+                  i === 0 ? "bg-brand" : "bg-white/15"
+                }`}
               />
             ))}
           </div>

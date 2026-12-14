@@ -48,8 +48,8 @@ export default function Header() {
           <Logo />
 
           {/* Masaüstü menü */}
-          <nav aria-label="Ana menü" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+          <nav aria-label="Ana menü" className="hidden shrink-0 xl:block">
+            <ul className="flex items-center gap-0.5">
               {LINKS.map((l) => {
                 const active = pathname === l.href;
                 return (
@@ -57,7 +57,7 @@ export default function Header() {
                     <Link
                       href={l.href}
                       aria-current={active ? "page" : undefined}
-                      className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${
+                      className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors duration-150 ${
                         active
                           ? "bg-white/10 text-ink"
                           : "text-muted hover:bg-white/5 hover:text-ink"
@@ -75,7 +75,7 @@ export default function Header() {
             <WhatsAppCta size="sm" className="hidden sm:inline-flex" />
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/5 text-ink transition-colors hover:bg-white/10 lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white/5 text-ink transition-colors hover:bg-white/10 xl:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Menüyü kapat" : "Menüyü aç"}
@@ -102,7 +102,7 @@ export default function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Menü"
-          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-line bg-bg lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-line bg-bg xl:hidden"
         >
           <nav aria-label="Mobil menü" className="container-x py-6">
             <ul className="flex flex-col gap-1">

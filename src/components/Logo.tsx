@@ -30,7 +30,7 @@ export default function Logo({ size = "md", showName = true, className = "" }: P
         height={36}
       />
       {showName && (
-        <span className={`${s.text} font-extrabold tracking-[-0.02em] leading-none`}>
+        <span className={`${s.text} whitespace-nowrap font-extrabold tracking-[-0.02em] leading-none`}>
           Cep <span className="text-brand">İstasyonu</span>
         </span>
       )}
