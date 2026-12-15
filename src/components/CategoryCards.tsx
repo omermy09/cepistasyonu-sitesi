@@ -3,7 +3,7 @@ import { CATEGORY_LABELS } from "@/lib/types";
 
 /** Kategori kartlarının sağ üstünde çok hafif duran teknik çizgi silüetleri. */
 const PHONE_WATERMARK = (
-  <svg viewBox="0 0 120 160" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" aria-hidden="true">
+  <svg viewBox="0 0 120 160" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" aria-hidden="true">
     <rect x="30" y="8" width="60" height="144" rx="13" />
     <rect x="36" y="15" width="48" height="130" rx="8" />
     <rect x="66" y="21" width="14" height="32" rx="4" />
@@ -20,7 +20,7 @@ const PHONE_WATERMARK = (
 );
 
 const LAPTOP_WATERMARK = (
-  <svg viewBox="0 0 180 130" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" aria-hidden="true">
+  <svg viewBox="0 0 180 130" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" aria-hidden="true">
     <rect x="42" y="10" width="96" height="66" rx="5" />
     <rect x="48" y="16" width="84" height="54" rx="2.5" />
     <path d="M70 22h40" />
@@ -33,7 +33,7 @@ const LAPTOP_WATERMARK = (
 );
 
 const WATCH_WATERMARK = (
-  <svg viewBox="0 0 120 165" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" aria-hidden="true">
+  <svg viewBox="0 0 120 165" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" aria-hidden="true">
     <rect x="34" y="46" width="52" height="70" rx="15" />
     <rect x="42" y="54" width="36" height="54" rx="10" />
     <path d="M34 64h-4M34 78h-4M86 70h4" />
@@ -46,7 +46,7 @@ const WATCH_WATERMARK = (
 );
 
 const HEADPHONES_WATERMARK = (
-  <svg viewBox="0 0 170 150" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" aria-hidden="true">
+  <svg viewBox="0 0 170 150" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" aria-hidden="true">
     <path d="M28 88V74a57 57 0 0 1 114 0v14" />
     <path d="M40 80V72a45 45 0 0 1 90 0v8" opacity="0.55" />
     <rect x="14" y="84" width="26" height="46" rx="12" />
@@ -98,7 +98,7 @@ export default function CategoryCards() {
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -right-6 -top-6 h-[62%] w-[62%] text-[#E52B30] opacity-[0.07] transition-opacity duration-300 group-hover:opacity-10"
+            className="pointer-events-none absolute right-0 top-0 h-[58%] w-[58%] text-[#E52B30] opacity-[0.21] transition-opacity duration-300 group-hover:opacity-[0.22]"
           >
             {c.watermark}
           </span>
