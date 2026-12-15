@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { CATEGORY_LABELS } from "@/lib/types";
 
 /**
@@ -7,7 +7,7 @@ import { CATEGORY_LABELS } from "@/lib/types";
  */
 
 const PHONE_WATERMARK = (
-  <svg viewBox="0 0 160 220" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-auto" aria-hidden="true">
+  <svg viewBox="0 0 160 220" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" aria-hidden="true">
     {/* gövde + ekran çerçevesi */}
     <rect x="42" y="6" width="76" height="208" rx="17" />
     <rect x="49" y="13" width="62" height="194" rx="12" />
@@ -42,7 +42,7 @@ const PHONE_WATERMARK = (
 );
 
 const LAPTOP_WATERMARK = (
-  <svg viewBox="0 0 240 180" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-auto" aria-hidden="true">
+  <svg viewBox="0 0 240 180" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" aria-hidden="true">
     {/* ekran kapağı */}
     <path d="M60 10h120a7 7 0 0 1 7 7v75H53V17a7 7 0 0 1 7-7Z" />
     <rect x="62" y="18" width="116" height="66" rx="2.5" opacity="0.75" />
@@ -77,7 +77,7 @@ const LAPTOP_WATERMARK = (
 );
 
 const WATCH_WATERMARK = (
-  <svg viewBox="0 0 160 220" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-auto" aria-hidden="true">
+  <svg viewBox="0 0 160 220" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" aria-hidden="true">
     {/* üst kordon */}
     <path d="M57 62V30a9 9 0 0 1 9-9h28a9 9 0 0 1 9 9v32" />
     <path d="M64 30h32M64 40h32M64 50h32" opacity="0.4" />
@@ -113,7 +113,7 @@ const WATCH_WATERMARK = (
 );
 
 const HEADPHONES_WATERMARK = (
-  <svg viewBox="0 0 220 195" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-auto" aria-hidden="true">
+  <svg viewBox="0 0 220 195" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" aria-hidden="true">
     {/* kafa bandı */}
     <path d="M32 112V94a78 78 0 0 1 156 0v18" />
     <path d="M46 104V92a64 64 0 0 1 128 0v12" opacity="0.55" />
@@ -184,19 +184,21 @@ export default function CategoryCards() {
         <Link
           key={c.href}
           href={c.href}
-          className="group relative flex flex-col items-start overflow-hidden rounded-2xl border border-[#1E2127] bg-[#121418] p-8 transition-all duration-300 hover:border-[#2B2F38] hover:shadow-[0_0_20px_rgba(229,43,48,0.12)]"
+          className="group relative flex min-h-[230px] flex-col items-start overflow-hidden rounded-2xl border border-[#1E2127] bg-[#121418] p-7 transition-all duration-300 hover:border-[#2B2F38] hover:shadow-[0_0_20px_rgba(229,43,48,0.12)]"
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -right-[12%] -top-[8%] h-[92%] w-auto max-w-none text-[#E52B30] opacity-[0.45] transition-opacity duration-300 group-hover:opacity-[0.5]"
+            className="pointer-events-none absolute right-5 top-1/2 h-[74%] w-[44%] -translate-y-1/2 text-[#E52B30] opacity-[0.45] transition-opacity duration-300 group-hover:opacity-[0.5]"
           >
             {c.watermark}
           </span>
-          <h3 className="relative text-xl font-bold tracking-[-0.02em] text-ink">
-            {CATEGORY_LABELS[c.key]}
-          </h3>
-          <p className="relative mt-2 flex-1 text-sm leading-relaxed text-[#9CA3AF]">{c.desc}</p>
-          <span className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#E52B30] group-hover:underline">
+          <div className="relative max-w-[56%]">
+            <h3 className="text-xl font-bold tracking-[-0.02em] text-ink">
+              {CATEGORY_LABELS[c.key]}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">{c.desc}</p>
+          </div>
+          <span className="relative mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-[#E52B30] group-hover:underline">
             İncele <span aria-hidden="true">→</span>
           </span>
         </Link>
