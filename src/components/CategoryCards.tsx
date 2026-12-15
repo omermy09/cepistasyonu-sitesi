@@ -188,7 +188,7 @@ export default function CategoryCards() {
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-2 top-2 h-[56%] w-auto max-w-[78%] text-[#E52B30] opacity-[0.45] transition-opacity duration-300 group-hover:opacity-[0.5]"
+            className="pointer-events-none absolute -right-[12%] -top-[8%] h-[92%] w-auto max-w-none text-[#E52B30] opacity-[0.45] transition-opacity duration-300 group-hover:opacity-[0.5]"
           >
             {c.watermark}
           </span>
